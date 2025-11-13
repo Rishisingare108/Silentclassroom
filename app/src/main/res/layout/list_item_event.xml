@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This is now a CardView for a much cleaner look -->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/md_theme_surface">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!--
+        NEW: A colored circle to indicate the mode
+        It uses a drawable resource 'mode_indicator_normal' as a template
+        -->
+        <View
+            android:id="@+id/mode_indicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_centerVertical="true"
+            android:background="@drawable/mode_indicator_normal"
+            android:layout_marginEnd="16dp"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/mode_indicator"
+            android:layout_toStartOf="@id/item_event_mode_text"
+            android:layout_centerVertical="true">
+
+            <!-- Event Name -->
+            <TextView
+                android:id="@+id/item_event_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/md_theme_onSurface"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Event Name" />
+
+            <!-- Event Time -->
+            <TextView
+                android:id="@+id/item_event_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/md_theme_onSurface"
+                android:textSize="14sp"
+                tools:text="Mon at 09:00" />
+        </LinearLayout>
+
+        <!-- Event Mode Text -->
+        <TextView
+            android:id="@+id/item_event_mode_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/md_theme_secondary"
+            tools:text="SILENT" />
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

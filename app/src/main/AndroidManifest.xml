@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+    CRITICAL PERMISSIONS:
+    1. ACCESS_NOTIFICATION_POLICY: Required to change ringer/DND modes. This is a "special" permission.
+    2. SCHEDULE_EXACT_ALARM: Required to schedule precise alarms, which is the core of this app.
+       (For Android 14+, you must also declare a reason for this)
+    3. RECEIVE_BOOT_COMPLETED: (Optional but good) To re-schedule alarms if the phone is rebooted.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Silentclassroom"
+        tools:targetApi="31">
+
+        <!-- The Main Activity the user launches -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+        ******************************************************************
+        *
+        * HERE IS THE FIX:
+        * You must declare your ManageTimetableActivity here,
+        * just like you declared MainActivity.
+        *
+        ******************************************************************
+        -->
+        <activity
+            android:name=".ManageTimetableActivity"
+            android:exported="false"
+            android:label="Manage Timetable" />
+        <!--
+        ******************************************************************
+        * END OF FIX
+        ******************************************************************
+        -->
+
+
+        <!--
+        The BroadcastReceiver that AlarmManager will wake up.
+        'exported="false"' means only our app can trigger it.
+        -->
+        <receiver
+            android:name=".RingerModeReceiver"
+            android:exported="false" />
+
+        <!--
+        (Optional but good) A receiver to restart the alarms when the phone boots up.
+        <receiver android:name=".BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        -->
+
+    </application>
+
+</manifest>
